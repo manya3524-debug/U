@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17151f" />
+  <title>For Vidit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <div id="app">
+
+    <!-- PASSWORD -->
+    <section class="screen active" id="lockScreen">
+      <div class="ambient ambient-a"></div>
+      <div class="ambient ambient-b"></div>
+      <div class="lock-card paper-card">
+        <div class="tape tape-left"></div>
+        <div class="tiny-doodles" aria-hidden="true">
+          <span>🐧</span><span>😈</span><span>🏎️</span>
+        </div>
+        <p class="eyebrow">a small corner of the internet</p>
+        <h1>For the dushman.</h1>
+        <p class="subtle">Password required. Obviously.</p>
+
+        <form id="passwordForm" class="password-form">
+          <label for="passwordInput">Enter password</label>
+          <div class="password-row">
+            <input id="passwordInput" type="password" autocomplete="off" placeholder="•••••••" />
+            <button class="icon-btn" type="button" id="togglePassword" aria-label="Show password">👁</button>
+          </div>
+          <button class="primary-btn" type="submit">Open</button>
+          <p id="passwordError" class="error-text" role="alert"></p>
+        </form>
+        <p class="microcopy">Hint: what I call you when you're being annoying.</p>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="screen" id="introScreen">
+      <div class="scrapbook-stage">
+        <div class="floating-sticker sticker-1">🐧</div>
+        <div class="floating-sticker sticker-2">😈</div>
+        <div class="floating-sticker sticker-3">☕</div>
+
+        <div class="hero-note paper-card">
+          <div class="tape tape-top"></div>
+          <p class="eyebrow">not a dramatic speech</p>
+          <h2>Just a few little things<br>before I go.</h2>
+          <p>
+            You can open them slowly.<br>
+            There is no correct order for memories anyway.
+          </p>
+          <button class="primary-btn next-btn" data-next="envelopesScreen">Start</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENVELOPES -->
+    <section class="screen" id="envelopesScreen">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">open when ready</p>
+          <h2>A few thank-yous.</h2>
+          <p>Tap each envelope. They are short, promise.</p>
+        </div>
+
+        <div class="envelope-grid">
+          <button class="envelope" data-message="For every call that somehow became hours.">
+            <span class="envelope-flap"></span>
+            <span class="envelope-label">For the calls</span>
+          </button>
+          <button class="envelope" data-message="For the laughs, including the ones that made absolutely no sense.">
+            <span class="envelope-flap"></span>
+            <span class="envelope-label">For the laughs</span>
+          </button>
+          <button class="envelope" data-message="For staying and reassuring me, even when you did not have to.">
+            <span class="envelope-flap"></span>
+            <span class="envelope-label">For staying</span>
+          </button>
+          <button class="envelope" data-message="For every random conversation, debate, meme and unnecessary argument.">
+            <span class="envelope-flap"></span>
+            <span class="envelope-label">For the chaos</span>
+          </button>
+          <button class="envelope" data-message="For the little things you probably never realised mattered.">
+            <span class="envelope-flap"></span>
+            <span class="envelope-label">For the little things</span>
+          </button>
+        </div>
+
+        <div class="message-reveal" id="envelopeMessage">
+          <span class="message-pin"></span>
+          <p>Open an envelope.</p>
+        </div>
+
+        <button class="secondary-btn next-btn hidden" id="envelopesNext" data-next="hopeScreen">
+          Continue
+        </button>
+      </div>
+    </section>
+
+    <!-- HOPE -->
+    <section class="screen" id="hopeScreen">
+      <div class="section-shell hope-shell">
+        <div class="section-heading">
+          <p class="eyebrow">for the days that feel heavier</p>
+          <h2>Grow a little hope.</h2>
+          <p>One small thing at a time.</p>
+        </div>
+
+        <div class="hope-board paper-card">
+          <div class="tape tape-left"></div>
+          <div class="hope-items">
+            <button class="hope-item" data-symbol="🏋️" data-line="You do not have to figure everything out today.">
+              <span class="hope-icon">?</span>
+              <span class="hope-label">tap</span>
+            </button>
+            <button class="hope-item" data-symbol="☕" data-line="A bad few days do not mean life is going badly.">
+              <span class="hope-icon">?</span>
+              <span class="hope-label">tap</span>
+            </button>
+            <button class="hope-item" data-symbol="🥤" data-line="The things you love are still waiting for you.">
+              <span class="hope-icon">?</span>
+              <span class="hope-label">tap</span>
+            </button>
+            <button class="hope-item" data-symbol="🏎️" data-line="You are allowed to be quiet without disappearing.">
+              <span class="hope-icon">?</span>
+              <span class="hope-label">tap</span>
+            </button>
+            <button class="hope-item" data-symbol="⚽" data-line="Something good can still happen very unexpectedly.">
+              <span class="hope-icon">?</span>
+              <span class="hope-label">tap</span>
+            </button>
+            <button class="hope-item" data-symbol="🏏" data-line="You have survived every difficult day you have had so far.">
+              <span class="hope-icon">?</span>
+              <span class="hope-label">tap</span>
+            </button>
+          </div>
+
+          <div class="hope-message" id="hopeMessage">
+            <p>Tap any little square.</p>
+          </div>
+
+          <div class="hope-final hidden" id="hopeFinal">
+            <p><strong>I hope life feels a little lighter for you soon.</strong></p>
+            <p class="small">May the gym feel good again, the coffee stay warm, the protein shake taste decent, and your favourites finally start winning.</p>
+          </div>
+        </div>
+
+        <button class="secondary-btn next-btn hidden" id="hopeNext" data-next="sportsScreen">Continue</button>
+      </div>
+    </section>
+
+    <!-- SPORTS -->
+    <section class="screen" id="sportsScreen">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">a little luck for the favourites</p>
+          <h2>No games. Just one wish.</h2>
+          <p>Press play and let the tiny universe cooperate for once.</p>
+        </div>
+
+        <div class="sports-card paper-card">
+          <div class="sports-track">
+            <div class="track-line"></div>
+            <div class="f1-car" id="f1Car">🏎️</div>
+          </div>
+          <div class="football-scene">
+            <div class="goal">🥅</div>
+            <div class="football" id="football">⚽</div>
+          </div>
+          <div class="cricket-scene">
+            <div class="bat">🏏</div>
+            <div class="cricket-ball" id="cricketBall"></div>
+            <div class="stumps" id="stumps">|||</div>
+          </div>
+
+          <button class="primary-btn" id="playSports">Play</button>
+
+          <div class="sports-message hidden" id="sportsMessage">
+            <p><strong>Hopefully, now your favourites will finally win.</strong></p>
+            <p class="small">I am taking the panauti allegations with me.</p>
+          </div>
+        </div>
+
+        <button class="secondary-btn next-btn hidden" id="sportsNext" data-next="specialScreen">Continue</button>
+      </div>
+    </section>
+
+    <!-- SPECIAL -->
+    <section class="screen" id="specialScreen">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">in case nobody told you lately</p>
+          <h2>A few things that are true about you.</h2>
+        </div>
+
+        <div class="trait-grid">
+          <article class="trait-card">
+            <span class="trait-number">01</span>
+            <h3>You care more than you show.</h3>
+            <p>You notice people, even when you pretend you do not.</p>
+          </article>
+          <article class="trait-card">
+            <span class="trait-number">02</span>
+            <h3>You make people laugh.</h3>
+            <p>Sometimes intentionally. Sometimes by simply being ridiculous.</p>
+          </article>
+          <article class="trait-card">
+            <span class="trait-number">03</span>
+            <h3>You keep going.</h3>
+            <p>Even on days when you are tired, confused, or completely done.</p>
+          </article>
+          <article class="trait-card">
+            <span class="trait-number">04</span>
+            <h3>You leave an impact.</h3>
+            <p>More than you probably realise.</p>
+          </article>
+        </div>
+
+        <button class="secondary-btn next-btn" data-next="gratitudeScreen">Continue</button>
+      </div>
+    </section>
+
+    <!-- GRATITUDE -->
+    <section class="screen" id="gratitudeScreen">
+      <div class="section-shell gratitude-shell">
+        <div class="polaroid-stack" aria-hidden="true">
+          <div class="polaroid p1"><span>late calls</span></div>
+          <div class="polaroid p2"><span>random fights</span></div>
+          <div class="polaroid p3"><span>sports weekends</span></div>
+        </div>
+
+        <div class="gratitude-note paper-card">
+          <p class="eyebrow">before the serious part</p>
+          <h2>Thank you.</h2>
+          <p>
+            For every conversation, every laugh, every random debate,
+            every stupid joke, and every moment you stayed.
+          </p>
+          <p>
+            Some of it was messy. Some of it was confusing.
+            But a lot of it mattered to me.
+          </p>
+          <button class="primary-btn next-btn" data-next="leavingScreen">One last thing</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAVING -->
+    <section class="screen" id="leavingScreen">
+      <div class="section-shell">
+        <div class="final-letter paper-card">
+          <div class="tape tape-top"></div>
+          <p class="eyebrow">one last thing</p>
+          <div class="letter-lines">
+            <p>I don't want to keep holding on to something that neither of us believes has a future.</p>
+            <p>You told me you'd stay until I moved on, but I think moving on is something I have to do without relying on you.</p>
+            <p>I don't want to force my place in your life anymore.</p>
+            <p>Thank you for everything.</p>
+            <p>I wish you the best.</p>
+          </div>
+          <button class="primary-btn next-btn" data-next="finalScreen">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="screen final-screen" id="finalScreen">
+      <div class="stars" id="stars"></div>
+      <div class="shooting-star"></div>
+      <div class="final-content" id="finalContent">
+        <p class="final-line">I genuinely hope life treats you well.</p>
+        <p class="final-line">I hope your mornings become easier.</p>
+        <p class="final-line">I hope your gym feels like home again.</p>
+        <p class="final-line">I hope your coffee stays warm.</p>
+        <p class="final-line">I hope your favourites finally start winning.</p>
+        <p class="final-line emphasis">And most of all...</p>
+        <p class="final-line emphasis">I hope you're happy.</p>
+
+        <div class="final-phase-two">
+          <p>Take care of yourself, okay?</p>
+          <p>You'll do just fine.</p>
+        </div>
+
+        <div class="final-goodbye">
+          <h2>Goodbye, Vidit.</h2>
+          <p>Thank you for being one of the most meaningful chapters of my life.</p>
+        </div>
+      </div>
+
+      <div class="signature">— Manya 🌼</div>
+    </section>
+
+    <div class="progress-dots" id="progressDots" aria-label="Website progress"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
